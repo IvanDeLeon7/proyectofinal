@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ProyectoParcial</string>
+
+    <!-- Auth -->
+    <string name="welcome">Welcome</string>
+    <string name="sign_in_subtitle">Sign in to continue</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign In</string>
+    <string name="no_account_register">Don\'t have an account? Register</string>
+    <string name="register_title">Register</string>
+    <string name="register_button">Register</string>
+    <string name="have_account_sign_in">Already have an account? Sign in</string>
+
+    <!-- Home / Menu -->
+    <string name="pet_content_desc">Pet</string>
+    <string name="pet_default_message">Hello! How are you?</string>
+    <string name="measure_glucose">Measure Glucose</string>
+    <string name="register_your_level">Log your level</string>
+    <string name="meals">Meals</string>
+    <string name="what_did_you_eat">What did you eat?</string>
+    <string name="statistics">Statistics</string>
+    <string name="your_numbers">Your numbers</string>
+    <string name="my_pet">My Pet</string>
+    <string name="personalize_it">Customize it</string>
+
+    <!-- Glucose -->
+    <string name="register_your_measurement">Log your reading</string>
+    <string name="glucose_level">Glucose Level</string>
+    <string name="notes_optional">Notes (optional)</string>
+    <string name="notes_example">e.g. After breakfast</string>
+    <string name="date_label">Date</string>
+    <string name="time_label">Time</string>
+    <string name="quick_values">Quick values:</string>
+    <string name="save_measurement">Save Reading</string>
+    <string name="reference_ranges">Reference Ranges</string>
+    <string name="range_low">↓  Low: &lt; 70 mg/dL</string>
+    <string name="range_normal">✓  Normal: 70-180 mg/dL</string>
+    <string name="range_high">↑  High: &gt; 180 mg/dL</string>
+
+    <!-- Statistics -->
+    <string name="doing_great">You\'re doing great!</string>
+    <string name="control_excellent">Your control is excellent 💪</string>
+    <string name="my_glucose_level">📊 My Glucose Level</string>
+    <string name="my_measurements">🔍 My Readings</string>
+
+    <!-- Meals -->
+    <string name="meal_log">Meal Log</string>
+    <string name="select_what_you_ate">Select what you ate today</string>
+    <string name="healthy_foods">Healthy Foods</string>
+    <string name="in_moderation">In Moderation</string>
+    <string name="avoid">Avoid</string>
+
+    <!-- Food names -->
+    <string name="food_salad">Salad</string>
+    <string name="food_fruits">Fruits</string>
+    <string name="food_vegetables">Vegetables</string>
+    <string name="food_chicken">Chicken</string>
+    <string name="food_fish">Fish</string>
+    <string name="food_water">Water</string>
+    <string name="food_oats">Oats</string>
+    <string name="food_egg">Egg</string>
+    <string name="food_pizza">Pizza</string>
+    <string name="food_pasta">Pasta</string>
+    <string name="food_bread">Bread</string>
+    <string name="food_rice">Rice</string>
+    <string name="food_cheese">Cheese</string>
+    <string name="food_juice">Juice</string>
+    <string name="food_soda">Soda</string>
+    <string name="food_chips">Chips</string>
+    <string name="food_candy">Candy</string>
+    <string name="food_burger">Burger</string>
+    <string name="food_alcohol">Alcohol</string>
+    <string name="food_sugar">Sugar</string>
+
+    <!-- Food descriptions -->
+    <string name="food_desc_salad">A mix of fresh vegetables, low in calories and rich in essential vitamins.</string>
+    <string name="food_desc_fruits">A natural source of sugars, vitamins, and antioxidants that protect the body.</string>
+    <string name="food_desc_vegetables">High in vitamins, minerals, and dietary fiber for healthy digestion.</string>
+    <string name="food_desc_chicken">Lean, high-quality protein, low in saturated fat and ideal for muscle health.</string>
+    <string name="food_desc_fish">Rich in omega-3 and high biological value proteins that benefit the heart.</string>
+    <string name="food_desc_water">Essential for hydration and the proper functioning of all organs.</string>
+    <string name="food_desc_oats">Whole grain cereal with high fiber content that provides sustained energy.</string>
+    <string name="food_desc_egg">A complete protein source with all the essential amino acids you need.</string>
+    <string name="food_desc_pizza">High in sodium and saturated fats; recommended only for occasional consumption.</string>
+    <string name="food_desc_pasta">A good source of carbohydrates; choose the whole grain version for better nutrition.</string>
+    <string name="food_desc_bread">A simple carbohydrate that is easy to digest; better consumed as whole grain.</string>
+    <string name="food_desc_rice">A quick energy source; choose the whole grain version for greater nutritional value.</string>
+    <string name="food_desc_cheese">Rich in calcium and proteins, but high in saturated fats.</string>
+    <string name="food_desc_juice">Provides vitamins but is high in sugar and lacks the fiber of whole fruit.</string>
+    <string name="food_desc_soda">No real nutritional value; very high in sugar and harmful artificial additives.</string>
+    <string name="food_desc_chips">High caloric density with trans fats and excess sodium; avoid consumption.</string>
+    <string name="food_desc_candy">Empty calories with no essential nutrients that raise blood sugar levels.</string>
+    <string name="food_desc_burger">High in saturated fats, sodium, and calories; frequent consumption is harmful.</string>
+    <string name="food_desc_alcohol">No nutritional value; damages the liver and central nervous system over time.</string>
+    <string name="food_desc_sugar">Completely empty calories that increase the risk of developing diabetes.</string>
+    <string name="food_desc_default">Food registered in the system. Consult your nutritionist for more details.</string>
+
+    <!-- Nutritional data -->
+    <string name="nutritional_data">Nutritional Data</string>
+    <string name="per_100g">Per 100g of food</string>
+    <string name="calories">Calories</string>
+    <string name="proteins">Proteins</string>
+    <string name="carbohydrates">Carbohydrates</string>
+    <string name="fats">Fats</string>
+    <string name="fiber">Fiber</string>
+    <string name="how_much_consume">How much will you have?</string>
+    <string name="enter_portion">Enter the portion in grams</string>
+    <string name="quantity">Amount</string>
+    <string name="example_amount">e.g. 150</string>
+    <string name="add_to_log">Add to Log</string>
+
+    <!-- Customization -->
+    <string name="customize_pet">Customize Pet</string>
+    <string name="girl">Girl</string>
+    <string name="boy">Boy</string>
+    <string name="with_accessory">With: %s</string>
+    <string name="pet_name_label">Pet name</string>
+    <string name="pet_gender_label">Pet gender</string>
+    <string name="gender_girl">👧  Girl</string>
+    <string name="gender_boy">👦  Boy</string>
+    <string name="accessories">Accessories</string>
+    <string name="choose_accessory">Choose one to equip</string>
+
+    <!-- Accessory names -->
+    <string name="acc_luigi_hat">Luigi Hat</string>
+    <string name="acc_mario_hat">Mario Hat</string>
+    <string name="acc_helicopter_hat">Helicopter Hat</string>
+    <string name="acc_glasses">Glasses</string>
+    <string name="acc_nerd_glasses">Nerd Glasses</string>
+    <string name="acc_flower">Flower</string>
+</resources>

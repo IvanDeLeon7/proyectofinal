@@ -1,9 +1,12 @@
 package com.example.proyectoparcial.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -32,6 +35,17 @@ sealed class Screen(val route: String) {
 fun NavGraph(navController: NavHostController) {
     val authViewModel: AuthViewModel = hiltViewModel()
     val isLoggedIn by authViewModel.isLoggedIn.collectAsState()
+
+    // Redirect to Login when the session is invalidated (e.g. 401 clears the token)
+    var wasLoggedIn by remember { mutableStateOf(false) }
+    LaunchedEffect(isLoggedIn) {
+        if (wasLoggedIn && !isLoggedIn) {
+            navController.navigate(Screen.Login.route) {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+        if (isLoggedIn) wasLoggedIn = true
+    }
 
     NavHost(
         navController = navController,
@@ -114,7 +128,7 @@ fun NavGraph(navController: NavHostController) {
             val nombre = backStackEntry.arguments?.getString("nombre") ?: ""
             val emoji = backStackEntry.arguments?.getString("emoji") ?: ""
             DetalleComidaView(
-                comida = ComidaItem(nombre, emoji),
+                comida = comidaItemFromNombre(nombre, emoji),
                 onNavigateBack = { navController.popBackStack() }
             )
         }

@@ -1,5 +1,6 @@
 package com.example.proyectoparcial.pantallas
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -20,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -34,7 +36,38 @@ val VerdeSeccion = Color(0xFF4CAF50)
 val AmbarSeccion = Color(0xFFFFC107)
 val RojoSeccion = Color(0xFFF44336)
 
-data class ComidaItem(val nombre: String, val emoji: String)
+data class ComidaItem(
+    val nombre: String,
+    val emoji: String,
+    @StringRes val nameResId: Int
+)
+
+fun comidaItemFromNombre(nombre: String, emoji: String): ComidaItem {
+    val nameResId = when (nombre) {
+        "Ensalada"    -> R.string.food_salad
+        "Frutas"      -> R.string.food_fruits
+        "Verduras"    -> R.string.food_vegetables
+        "Pollo"       -> R.string.food_chicken
+        "Pescado"     -> R.string.food_fish
+        "Agua"        -> R.string.food_water
+        "Avena"       -> R.string.food_oats
+        "Huevo"       -> R.string.food_egg
+        "Pizza"       -> R.string.food_pizza
+        "Pasta"       -> R.string.food_pasta
+        "Pan"         -> R.string.food_bread
+        "Arroz"       -> R.string.food_rice
+        "Queso"       -> R.string.food_cheese
+        "Jugo"        -> R.string.food_juice
+        "Refresco"    -> R.string.food_soda
+        "Frituras"    -> R.string.food_chips
+        "Dulces"      -> R.string.food_candy
+        "Hamburguesa" -> R.string.food_burger
+        "Alcohol"     -> R.string.food_alcohol
+        "Azúcar"      -> R.string.food_sugar
+        else          -> R.string.food_salad
+    }
+    return ComidaItem(nombre, emoji, nameResId)
+}
 
 @Composable
 fun RegistroComidasView(
@@ -42,32 +75,32 @@ fun RegistroComidasView(
     onNavigateToDetalle: (ComidaItem) -> Unit
 ) {
     val saludables = listOf(
-        ComidaItem("Ensalada", "🥗"),
-        ComidaItem("Frutas", "🍎"),
-        ComidaItem("Verduras", "🥦"),
-        ComidaItem("Pollo", "🍗"),
-        ComidaItem("Pescado", "🐟"),
-        ComidaItem("Agua", "💧"),
-        ComidaItem("Avena", "🌾"),
-        ComidaItem("Huevo", "🥚")
+        ComidaItem("Ensalada",  "🥗", R.string.food_salad),
+        ComidaItem("Frutas",    "🍎", R.string.food_fruits),
+        ComidaItem("Verduras",  "🥦", R.string.food_vegetables),
+        ComidaItem("Pollo",     "🍗", R.string.food_chicken),
+        ComidaItem("Pescado",   "🐟", R.string.food_fish),
+        ComidaItem("Agua",      "💧", R.string.food_water),
+        ComidaItem("Avena",     "🌾", R.string.food_oats),
+        ComidaItem("Huevo",     "🥚", R.string.food_egg)
     )
 
     val moderacion = listOf(
-        ComidaItem("Pizza", "🍕"),
-        ComidaItem("Pasta", "🍝"),
-        ComidaItem("Pan", "🍞"),
-        ComidaItem("Arroz", "🍚"),
-        ComidaItem("Queso", "🧀"),
-        ComidaItem("Jugo", "🧃")
+        ComidaItem("Pizza",    "🍕", R.string.food_pizza),
+        ComidaItem("Pasta",    "🍝", R.string.food_pasta),
+        ComidaItem("Pan",      "🍞", R.string.food_bread),
+        ComidaItem("Arroz",    "🍚", R.string.food_rice),
+        ComidaItem("Queso",    "🧀", R.string.food_cheese),
+        ComidaItem("Jugo",     "🧃", R.string.food_juice)
     )
 
     val evitar = listOf(
-        ComidaItem("Refresco", "🥤"),
-        ComidaItem("Frituras", "🍟"),
-        ComidaItem("Dulces", "🍬"),
-        ComidaItem("Hamburguesa", "🍔"),
-        ComidaItem("Alcohol", "🍺"),
-        ComidaItem("Azúcar", "🍭")
+        ComidaItem("Refresco",    "🥤", R.string.food_soda),
+        ComidaItem("Frituras",    "🍟", R.string.food_chips),
+        ComidaItem("Dulces",      "🍬", R.string.food_candy),
+        ComidaItem("Hamburguesa", "🍔", R.string.food_burger),
+        ComidaItem("Alcohol",     "🍺", R.string.food_alcohol),
+        ComidaItem("Azúcar",      "🍭", R.string.food_sugar)
     )
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -87,7 +120,7 @@ fun RegistroComidasView(
             }
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                text = "Registro de Comidas",
+                text = stringResource(R.string.meal_log),
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -115,7 +148,7 @@ fun RegistroComidasView(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Selecciona lo que comiste hoy",
+                            text = stringResource(R.string.select_what_you_ate),
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -125,7 +158,7 @@ fun RegistroComidasView(
 
             item {
                 SeccionComida(
-                    titulo = "Comidas Saludables",
+                    titulo = stringResource(R.string.healthy_foods),
                     icono = Icons.Default.CheckCircle,
                     colorSeccion = VerdeSeccion,
                     comidas = saludables,
@@ -135,7 +168,7 @@ fun RegistroComidasView(
 
             item {
                 SeccionComida(
-                    titulo = "Con Moderación",
+                    titulo = stringResource(R.string.in_moderation),
                     icono = Icons.Default.RemoveCircle,
                     colorSeccion = AmbarSeccion,
                     comidas = moderacion,
@@ -145,7 +178,7 @@ fun RegistroComidasView(
 
             item {
                 SeccionComida(
-                    titulo = "Evitar",
+                    titulo = stringResource(R.string.avoid),
                     icono = Icons.Default.Cancel,
                     colorSeccion = RojoSeccion,
                     comidas = evitar,
@@ -158,9 +191,9 @@ fun RegistroComidasView(
 
 @Composable
 fun SeccionComida(
-    titulo: String, 
-    icono: ImageVector, 
-    colorSeccion: Color, 
+    titulo: String,
+    icono: ImageVector,
+    colorSeccion: Color,
     comidas: List<ComidaItem>,
     onItemClick: (ComidaItem) -> Unit
 ) {
@@ -198,7 +231,7 @@ fun SeccionComida(
                 ) {
                     fila.forEach { comida ->
                         TarjetaComida(
-                            comida = comida, 
+                            comida = comida,
                             modifier = Modifier.weight(1f).clickable { onItemClick(comida) }
                         )
                     }
@@ -233,7 +266,7 @@ fun TarjetaComida(comida: ComidaItem, modifier: Modifier = Modifier) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = comida.nombre,
+                text = stringResource(comida.nameResId),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center

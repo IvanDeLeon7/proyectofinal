@@ -17,9 +17,7 @@ class AuthInterceptor @Inject constructor(
             return chain.proceed(request)
         }
 
-        val token = runBlocking {
-            tokenManager.token.first()
-        }
+        val token = runBlocking { tokenManager.token.first() }
 
         val newRequest = if (!token.isNullOrBlank()) {
             request.newBuilder()
@@ -29,6 +27,13 @@ class AuthInterceptor @Inject constructor(
             request
         }
 
-        return chain.proceed(newRequest)
+        val response = chain.proceed(newRequest)
+
+        // Token is stale or invalid — clear the session so the app redirects to Login
+        if (response.code == 401) {
+            runBlocking { tokenManager.clearSession() }
+        }
+
+        return response
     }
 }

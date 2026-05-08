@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,7 +28,6 @@ import com.example.proyectoparcial.R
 import com.example.proyectoparcial.ui.viewmodel.AccesoriosData
 import com.example.proyectoparcial.ui.viewmodel.PetViewModel
 
-// Colores del diseño
 val BackgroundLight = Color(0xFFE0F7F9)
 val CardYellow = Color(0xFFFFF59D)
 val CardBlue = Color(0xFF81D4FA)
@@ -82,7 +82,7 @@ fun MenuInicialView(
         ) {
             Image(
                 painter = painterResource(id = mascotaRes),
-                contentDescription = "Mascota",
+                contentDescription = stringResource(R.string.pet_content_desc),
                 modifier = Modifier.size(160.dp).offset(y = 20.dp),
                 contentScale = ContentScale.Fit
             )
@@ -90,7 +90,7 @@ fun MenuInicialView(
                 val layout = accesorios[accesorioIdx].layout
                 Image(
                     painter = painterResource(id = accesorios[accesorioIdx].drawableRes),
-                    contentDescription = accesorios[accesorioIdx].nombre,
+                    contentDescription = stringResource(accesorios[accesorioIdx].nombreResId),
                     modifier = Modifier
                         .size(width = layout.widthDp, height = layout.heightDp)
                         .offset(x = layout.offsetXDp, y = layout.offsetYDp + 20.dp),
@@ -111,7 +111,7 @@ fun MenuInicialView(
                 CircularProgressIndicator(modifier = Modifier.padding(8.dp).size(24.dp))
             } else {
                 Text(
-                    text = petStatus?.message ?: "¡Hola! ¿Cómo estás?",
+                    text = petStatus?.message ?: stringResource(R.string.pet_default_message),
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp
@@ -123,12 +123,37 @@ fun MenuInicialView(
 
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                StandardActionCard("Medir Glucosa", "Registra tu nivel", CardBlue, Icons.Default.Info, Modifier.weight(1f).clickable { onNavigateToGlucosa() })
-                StandardActionCard("Comidas", "¿Qué comiste?", CardYellow, Icons.Default.Info, Modifier.weight(1f).clickable { onNavigateToComidas() })
+                StandardActionCard(
+                    title = stringResource(R.string.measure_glucose),
+                    subtitle = stringResource(R.string.register_your_level),
+                    bgColor = CardBlue,
+                    icon = Icons.Default.Info,
+                    modifier = Modifier.weight(1f).clickable { onNavigateToGlucosa() }
+                )
+                StandardActionCard(
+                    title = stringResource(R.string.meals),
+                    subtitle = stringResource(R.string.what_did_you_eat),
+                    bgColor = CardYellow,
+                    icon = Icons.Default.Info,
+                    modifier = Modifier.weight(1f).clickable { onNavigateToComidas() }
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                StandardActionCard("Estadísticas", "Tus números", Color.Transparent, Icons.Default.Info, Modifier.weight(1f).clickable { onNavigateToEstadisticas() }, brush = GradientPink)
-                StandardActionCard("Mi Mascota", "Personalízala", CardGreen, Icons.Default.Info, Modifier.weight(1f).clickable { onNavigateToPersonalizacion() })
+                StandardActionCard(
+                    title = stringResource(R.string.statistics),
+                    subtitle = stringResource(R.string.your_numbers),
+                    bgColor = Color.Transparent,
+                    icon = Icons.Default.Info,
+                    modifier = Modifier.weight(1f).clickable { onNavigateToEstadisticas() },
+                    brush = GradientPink
+                )
+                StandardActionCard(
+                    title = stringResource(R.string.my_pet),
+                    subtitle = stringResource(R.string.personalize_it),
+                    bgColor = CardGreen,
+                    icon = Icons.Default.Info,
+                    modifier = Modifier.weight(1f).clickable { onNavigateToPersonalizacion() }
+                )
             }
         }
     }

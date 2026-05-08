@@ -13,9 +13,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proyectoparcial.R
 import com.example.proyectoparcial.ui.viewmodel.MeasurementsViewModel
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -29,7 +31,7 @@ fun GlucosaView(
 ) {
     var valorGlucosa by remember { mutableStateOf("") }
     var notas by remember { mutableStateOf("") }
-    
+
     val isLoading by viewModel.isLoading.collectAsState()
     val addSuccess by viewModel.addSuccess.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -63,7 +65,7 @@ fun GlucosaView(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Registra tu medición",
+                    text = stringResource(R.string.register_your_measurement),
                     color = Color(0xFF7986CB),
                     fontWeight = FontWeight.Bold
                 )
@@ -73,7 +75,7 @@ fun GlucosaView(
                 OutlinedTextField(
                     value = valorGlucosa,
                     onValueChange = { if (it.all { char -> char.isDigit() }) valorGlucosa = it },
-                    label = { Text("Nivel de Glucosa") },
+                    label = { Text(stringResource(R.string.glucose_level)) },
                     placeholder = { Text("mg/dL") },
                     leadingIcon = { Icon(Icons.Default.Info, null) },
                     modifier = Modifier.fillMaxWidth(),
@@ -85,8 +87,8 @@ fun GlucosaView(
                 OutlinedTextField(
                     value = notas,
                     onValueChange = { notas = it },
-                    label = { Text("Notas (opcional)") },
-                    placeholder = { Text("Ej: Después de desayunar") },
+                    label = { Text(stringResource(R.string.notes_optional)) },
+                    placeholder = { Text(stringResource(R.string.notes_example)) },
                     leadingIcon = { Icon(Icons.Default.Info, null) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
@@ -98,7 +100,7 @@ fun GlucosaView(
                     OutlinedTextField(
                         value = currentDateTime.format(dateFormatter),
                         onValueChange = {},
-                        label = { Text("Fecha") },
+                        label = { Text(stringResource(R.string.date_label)) },
                         enabled = false,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp)
@@ -107,7 +109,7 @@ fun GlucosaView(
                     OutlinedTextField(
                         value = currentDateTime.format(timeFormatter),
                         onValueChange = {},
-                        label = { Text("Hora") },
+                        label = { Text(stringResource(R.string.time_label)) },
                         enabled = false,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(12.dp)
@@ -117,7 +119,7 @@ fun GlucosaView(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = "Valores rápidos:",
+                    text = stringResource(R.string.quick_values),
                     modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
                     color = Color.Gray,
                     fontSize = 14.sp
@@ -164,7 +166,7 @@ fun GlucosaView(
                     } else {
                         Icon(Icons.Default.CheckCircle, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Guardar Medición", fontSize = 18.sp)
+                        Text(stringResource(R.string.save_measurement), fontSize = 18.sp)
                     }
                 }
             }
@@ -184,7 +186,7 @@ fun GlucosaView(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Rangos de Referencia",
+                    text = stringResource(R.string.reference_ranges),
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = Color.Black,
@@ -198,13 +200,13 @@ fun GlucosaView(
                     .padding(horizontal = 16.dp, vertical = 12.dp)
 
                 Box(modifier = filaEstilo) {
-                    Text("↓  Baja: < 70 mg/dL", color = Color.Black)
+                    Text(stringResource(R.string.range_low), color = Color.Black)
                 }
                 Box(modifier = filaEstilo) {
-                    Text("✓  Normal: 70-180 mg/dL", color = Color.Black)
+                    Text(stringResource(R.string.range_normal), color = Color.Black)
                 }
                 Box(modifier = filaEstilo) {
-                    Text("↑  Alta: > 180 mg/dL", color = Color.Black)
+                    Text(stringResource(R.string.range_high), color = Color.Black)
                 }
             }
         }

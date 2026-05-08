@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ProyectoParcial</string>
+
+    <!-- Auth -->
+    <string name="welcome">Willkommen</string>
+    <string name="sign_in_subtitle">Melde dich an, um fortzufahren</string>
+    <string name="email">E-Mail-Adresse</string>
+    <string name="password">Passwort</string>
+    <string name="sign_in">Anmelden</string>
+    <string name="no_account_register">Noch kein Konto? Registrieren</string>
+    <string name="register_title">Registrierung</string>
+    <string name="register_button">Registrieren</string>
+    <string name="have_account_sign_in">Bereits ein Konto? Anmelden</string>
+
+    <!-- Home / Menu -->
+    <string name="pet_content_desc">Haustier</string>
+    <string name="pet_default_message">Hallo! Wie geht es dir?</string>
+    <string name="measure_glucose">Glukose messen</string>
+    <string name="register_your_level">Deinen Wert erfassen</string>
+    <string name="meals">Mahlzeiten</string>
+    <string name="what_did_you_eat">Was hast du gegessen?</string>
+    <string name="statistics">Statistiken</string>
+    <string name="your_numbers">Deine Werte</string>
+    <string name="my_pet">Mein Haustier</string>
+    <string name="personalize_it">Anpassen</string>
+
+    <!-- Glucose -->
+    <string name="register_your_measurement">Messung erfassen</string>
+    <string name="glucose_level">Glukosewert</string>
+    <string name="notes_optional">Notizen (optional)</string>
+    <string name="notes_example">z.B. Nach dem Frühstück</string>
+    <string name="date_label">Datum</string>
+    <string name="time_label">Uhrzeit</string>
+    <string name="quick_values">Schnellwerte:</string>
+    <string name="save_measurement">Messung speichern</string>
+    <string name="reference_ranges">Referenzbereiche</string>
+    <string name="range_low">↓  Niedrig: &lt; 70 mg/dL</string>
+    <string name="range_normal">✓  Normal: 70-180 mg/dL</string>
+    <string name="range_high">↑  Hoch: &gt; 180 mg/dL</string>
+
+    <!-- Statistics -->
+    <string name="doing_great">Du machst das großartig!</string>
+    <string name="control_excellent">Deine Kontrolle ist ausgezeichnet 💪</string>
+    <string name="my_glucose_level">📊 Mein Glukosewert</string>
+    <string name="my_measurements">🔍 Meine Messungen</string>
+
+    <!-- Meals -->
+    <string name="meal_log">Mahlzeitenprotokoll</string>
+    <string name="select_what_you_ate">Wähle aus, was du heute gegessen hast</string>
+    <string name="healthy_foods">Gesunde Lebensmittel</string>
+    <string name="in_moderation">In Maßen</string>
+    <string name="avoid">Vermeiden</string>
+
+    <!-- Food names -->
+    <string name="food_salad">Salat</string>
+    <string name="food_fruits">Obst</string>
+    <string name="food_vegetables">Gemüse</string>
+    <string name="food_chicken">Hähnchen</string>
+    <string name="food_fish">Fisch</string>
+    <string name="food_water">Wasser</string>
+    <string name="food_oats">Haferflocken</string>
+    <string name="food_egg">Ei</string>
+    <string name="food_pizza">Pizza</string>
+    <string name="food_pasta">Nudeln</string>
+    <string name="food_bread">Brot</string>
+    <string name="food_rice">Reis</string>
+    <string name="food_cheese">Käse</string>
+    <string name="food_juice">Saft</string>
+    <string name="food_soda">Limonade</string>
+    <string name="food_chips">Chips</string>
+    <string name="food_candy">Süßigkeiten</string>
+    <string name="food_burger">Burger</string>
+    <string name="food_alcohol">Alkohol</string>
+    <string name="food_sugar">Zucker</string>
+
+    <!-- Food descriptions -->
+    <string name="food_desc_salad">Eine Mischung aus frischem Gemüse, kalorienarm und reich an essenziellen Vitaminen.</string>
+    <string name="food_desc_fruits">Eine natürliche Quelle für Zucker, Vitamine und Antioxidantien, die den Körper schützen.</string>
+    <string name="food_desc_vegetables">Reich an Vitaminen, Mineralstoffen und Ballaststoffen für eine gesunde Verdauung.</string>
+    <string name="food_desc_chicken">Mageres, hochwertiges Protein, arm an gesättigten Fettsäuren und ideal für die Muskulatur.</string>
+    <string name="food_desc_fish">Reich an Omega-3 und hochwertigen Proteinen, die dem Herzen zugutekommen.</string>
+    <string name="food_desc_water">Unverzichtbar für die Flüssigkeitszufuhr und das ordnungsgemäße Funktionieren aller Organe.</string>
+    <string name="food_desc_oats">Vollkorngetreide mit hohem Ballaststoffgehalt, das dem Körper nachhaltige Energie liefert.</string>
+    <string name="food_desc_egg">Eine vollständige Proteinquelle mit allen essenziellen Aminosäuren, die du benötigst.</string>
+    <string name="food_desc_pizza">Reich an Natrium und gesättigten Fetten; nur gelegentlicher Verzehr empfohlen.</string>
+    <string name="food_desc_pasta">Eine gute Kohlenhydratquelle; wähle besser die Vollkornvariante für eine bessere Ernährung.</string>
+    <string name="food_desc_bread">Ein einfaches Kohlenhydrat, leicht verdaulich; besser als Vollkornbrot verzehren.</string>
+    <string name="food_desc_rice">Eine schnelle Energiequelle; wähle die Vollkornvariante für mehr Nährwert.</string>
+    <string name="food_desc_cheese">Reich an Kalzium und Proteinen, aber mit hohem Gehalt an gesättigten Fettsäuren.</string>
+    <string name="food_desc_juice">Liefert Vitamine, ist aber zuckerreich und enthält nicht die Ballaststoffe ganzer Früchte.</string>
+    <string name="food_desc_soda">Kein echter Nährwert; sehr zuckerreich und enthält schädliche künstliche Zusatzstoffe.</string>
+    <string name="food_desc_chips">Hohe Kaloriendichte mit Transfetten und überschüssigem Natrium; Verzehr vermeiden.</string>
+    <string name="food_desc_candy">Leere Kalorien ohne wesentliche Nährstoffe, die den Blutzucker erhöhen.</string>
+    <string name="food_desc_burger">Reich an gesättigten Fetten, Natrium und Kalorien; häufiger Verzehr ist schädlich.</string>
+    <string name="food_desc_alcohol">Kein Nährwert; schädigt mit der Zeit Leber und Zentralnervensystem.</string>
+    <string name="food_desc_sugar">Völlig leere Kalorien, die das Risiko erhöhen, Diabetes zu entwickeln.</string>
+    <string name="food_desc_default">Lebensmittel im System gespeichert. Für weitere Details wende dich an deinen Ernährungsberater.</string>
+
+    <!-- Nutritional data -->
+    <string name="nutritional_data">Nährwertangaben</string>
+    <string name="per_100g">Pro 100g Lebensmittel</string>
+    <string name="calories">Kalorien</string>
+    <string name="proteins">Proteine</string>
+    <string name="carbohydrates">Kohlenhydrate</string>
+    <string name="fats">Fette</string>
+    <string name="fiber">Ballaststoffe</string>
+    <string name="how_much_consume">Wie viel möchtest du essen?</string>
+    <string name="enter_portion">Portionsgröße in Gramm eingeben</string>
+    <string name="quantity">Menge</string>
+    <string name="example_amount">z.B. 150</string>
+    <string name="add_to_log">Zum Protokoll hinzufügen</string>
+
+    <!-- Customization -->
+    <string name="customize_pet">Haustier anpassen</string>
+    <string name="girl">Mädchen</string>
+    <string name="boy">Junge</string>
+    <string name="with_accessory">Mit: %s</string>
+    <string name="pet_name_label">Name deines Haustieres</string>
+    <string name="pet_gender_label">Geschlecht deines Haustieres</string>
+    <string name="gender_girl">👧  Mädchen</string>
+    <string name="gender_boy">👦  Junge</string>
+    <string name="accessories">Zubehör</string>
+    <string name="choose_accessory">Wähle eines zum Ausrüsten</string>
+
+    <!-- Accessory names -->
+    <string name="acc_luigi_hat">Luigi-Mütze</string>
+    <string name="acc_mario_hat">Mario-Mütze</string>
+    <string name="acc_helicopter_hat">Hubschrauber-Mütze</string>
+    <string name="acc_glasses">Brille</string>
+    <string name="acc_nerd_glasses">Nerd-Brille</string>
+    <string name="acc_flower">Blume</string>
+</resources>

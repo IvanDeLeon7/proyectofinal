@@ -1,5 +1,6 @@
 package com.example.proyectoparcial.pantallas
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -32,7 +34,6 @@ private val PurpleAccent   = Color(0xFF673AB7)
 private val PurpleLight    = Color(0xFFEDE7F6)
 private val SelectedBorder = Color(0xFF673AB7)
 
-// Posición de accesorios
 data class AccesorioLayout(
     val widthDp: Dp,
     val heightDp: Dp,
@@ -43,10 +44,10 @@ data class AccesorioLayout(
 data class Accesorio(
     val nombre: String,
     val drawableRes: Int,
-    val layout: AccesorioLayout
+    val layout: AccesorioLayout,
+    @StringRes val nombreResId: Int
 )
 
-// Tamaño de la pestaña que contiene a la mascota
 private val BOX_SIZE = 160.dp
 private val BOX_TOP_PAD = 60.dp
 
@@ -59,7 +60,6 @@ fun PantallaPersonalizar(
     var generoSeleccionado by remember { mutableStateOf(viewModel.generoSeleccionado.value) }
     var accesorioSel       by remember { mutableStateOf(viewModel.accesorioSel.value) }
 
-
     val mascotaRes = if (generoSeleccionado == 0) R.drawable.mascotanina else R.drawable.mascotanino
 
     val accesorios = AccesoriosData.lista
@@ -71,17 +71,16 @@ fun PantallaPersonalizar(
             .verticalScroll(rememberScrollState())
     ) {
 
-        // Barra superior
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = { viewModel.guardarPersonalizacion(generoSeleccionado, accesorioSel, nombreTexto)
-                navController.popBackStack() }) {
-
-                // Botón de regreso
+            IconButton(onClick = {
+                viewModel.guardarPersonalizacion(generoSeleccionado, accesorioSel, nombreTexto)
+                navController.popBackStack()
+            }) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                     contentDescription = "Back",
@@ -92,14 +91,13 @@ fun PantallaPersonalizar(
             Spacer(modifier = Modifier.width(16.dp))
 
             Text(
-                "Personalizar Mascota",
+                stringResource(R.string.customize_pet),
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
         }
 
-        // Vista previa de la mascota
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -113,27 +111,24 @@ fun PantallaPersonalizar(
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Box superior
                 Box(
                     modifier = Modifier.width(160.dp).height(230.dp),
                     contentAlignment = Alignment.TopStart
                 ) {
-                    // Imagen de la mascota
                     Image(
                         painter = painterResource(id = mascotaRes),
-                        contentDescription = "Mascota",
+                        contentDescription = stringResource(R.string.pet_content_desc),
                         modifier = Modifier
                             .size(BOX_SIZE)
                             .offset(y = BOX_TOP_PAD),
                         contentScale = ContentScale.Fit
                     )
 
-                    // Accesorios
                     if (accesorioSel >= 0) {
                         val layout = accesorios[accesorioSel].layout
                         Image(
                             painter = painterResource(id = accesorios[accesorioSel].drawableRes),
-                            contentDescription = accesorios[accesorioSel].nombre,
+                            contentDescription = stringResource(accesorios[accesorioSel].nombreResId),
                             modifier = Modifier
                                 .size(width = layout.widthDp, height = layout.heightDp)
                                 .offset(x = layout.offsetXDp, y = layout.offsetYDp + BOX_TOP_PAD),
@@ -145,13 +140,13 @@ fun PantallaPersonalizar(
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(nombreTexto, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.Black)
                 Text(
-                    if (generoSeleccionado == 0) "Niña" else "Niño",
+                    if (generoSeleccionado == 0) stringResource(R.string.girl) else stringResource(R.string.boy),
                     fontSize = 14.sp,
                     color = Color.Gray
                 )
                 if (accesorioSel >= 0) {
                     Text(
-                        "Con: ${accesorios[accesorioSel].nombre}",
+                        stringResource(R.string.with_accessory, stringResource(accesorios[accesorioSel].nombreResId)),
                         fontSize = 12.sp,
                         color = PurpleAccent
                     )
@@ -161,7 +156,6 @@ fun PantallaPersonalizar(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Nombrar a la mascota
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -170,7 +164,7 @@ fun PantallaPersonalizar(
             colors = CardDefaults.cardColors(containerColor = Color.White)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Nombre de tu mascota", color = PurpleAccent, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.pet_name_label), color = PurpleAccent, fontWeight = FontWeight.Bold)
                 OutlinedTextField(
                     value = nombreTexto,
                     onValueChange = { nombreTexto = it },
@@ -188,7 +182,6 @@ fun PantallaPersonalizar(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Elección de género
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -198,7 +191,7 @@ fun PantallaPersonalizar(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Género de tu mascota",
+                    stringResource(R.string.pet_gender_label),
                     color = PurpleAccent,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
@@ -209,13 +202,13 @@ fun PantallaPersonalizar(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     GeneroButton(
-                        label = "👧  Niña",
+                        label = stringResource(R.string.gender_girl),
                         seleccionado = generoSeleccionado == 0,
                         modifier = Modifier.weight(1f),
                         onClick = { generoSeleccionado = 0 }
                     )
                     GeneroButton(
-                        label = "👦  Niño",
+                        label = stringResource(R.string.gender_boy),
                         seleccionado = generoSeleccionado == 1,
                         modifier = Modifier.weight(1f),
                         onClick = { generoSeleccionado = 1 }
@@ -226,7 +219,6 @@ fun PantallaPersonalizar(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Elección de accesorios
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -236,12 +228,12 @@ fun PantallaPersonalizar(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Accesorios",
+                    stringResource(R.string.accessories),
                     color = PurpleAccent,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
                 )
-                Text("Elige uno para equiparlo", fontSize = 12.sp, color = Color.Gray)
+                Text(stringResource(R.string.choose_accessory), fontSize = 12.sp, color = Color.Gray)
                 Spacer(modifier = Modifier.height(12.dp))
 
                 accesorios.chunked(3).forEach { fila ->
@@ -270,7 +262,6 @@ fun PantallaPersonalizar(
     }
 }
 
-// Botones de género
 @Composable
 private fun GeneroButton(
     label: String,
@@ -296,7 +287,6 @@ private fun GeneroButton(
     }
 }
 
-// Botones de accesorios
 @Composable
 private fun AccesorioButton(
     accesorio: Accesorio,
@@ -323,13 +313,13 @@ private fun AccesorioButton(
         ) {
             Image(
                 painter = painterResource(id = accesorio.drawableRes),
-                contentDescription = accesorio.nombre,
+                contentDescription = stringResource(accesorio.nombreResId),
                 modifier = Modifier.size(36.dp),
                 contentScale = ContentScale.Fit
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = accesorio.nombre,
+                text = stringResource(accesorio.nombreResId),
                 fontSize = 10.sp,
                 color = if (seleccionado) PurpleAccent else Color.DarkGray,
                 fontWeight = if (seleccionado) FontWeight.Bold else FontWeight.Normal

@@ -8,10 +8,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.proyectoparcial.R
 import com.example.proyectoparcial.ui.viewmodel.AuthViewModel
 
 @Composable
@@ -40,16 +42,16 @@ fun LoginScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Bienvenido", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color(0xFF5C6BC0))
+        Text(stringResource(R.string.welcome), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color(0xFF5C6BC0))
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Inicia sesión para continuar", fontSize = 16.sp, color = Color.Gray)
-        
+        Text(stringResource(R.string.sign_in_subtitle), fontSize = 16.sp, color = Color.Gray)
+
         Spacer(modifier = Modifier.height(32.dp))
 
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Correo electrónico") },
+            label = { Text(stringResource(R.string.email)) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp)
         )
@@ -59,7 +61,7 @@ fun LoginScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Contraseña") },
+            label = { Text(stringResource(R.string.password)) },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp)
@@ -80,12 +82,12 @@ fun LoginScreen(
             if (isLoading) {
                 CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
             } else {
-                Text("Iniciar Sesión", fontSize = 18.sp)
+                Text(stringResource(R.string.sign_in), fontSize = 18.sp)
             }
         }
 
         TextButton(onClick = onNavigateToRegister) {
-            Text("¿No tienes cuenta? Regístrate")
+            Text(stringResource(R.string.no_account_register))
         }
     }
 }
@@ -108,13 +110,13 @@ fun RegisterScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text("Registro", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color(0xFF5C6BC0))
+        Text(stringResource(R.string.register_title), fontSize = 32.sp, fontWeight = FontWeight.Bold, color = Color(0xFF5C6BC0))
         Spacer(modifier = Modifier.height(32.dp))
 
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Correo electrónico") },
+            label = { Text(stringResource(R.string.email)) },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp)
         )
@@ -124,7 +126,7 @@ fun RegisterScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Contraseña") },
+            label = { Text(stringResource(R.string.password)) },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp)
@@ -145,12 +147,12 @@ fun RegisterScreen(
             if (isLoading) {
                 CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp))
             } else {
-                Text("Registrarse", fontSize = 18.sp)
+                Text(stringResource(R.string.register_button), fontSize = 18.sp)
             }
         }
 
         TextButton(onClick = onNavigateToLogin) {
-            Text("¿Ya tienes cuenta? Inicia sesión")
+            Text(stringResource(R.string.have_account_sign_in))
         }
     }
 }
