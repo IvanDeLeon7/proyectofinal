@@ -123,6 +123,9 @@
     <string name="accessories">Accessories</string>
     <string name="choose_accessory">Choose one to equip</string>
 
+    <!-- General actions -->
+    <string name="logout">Sign Out</string>
+
     <!-- Accessory names -->
     <string name="acc_luigi_hat">Luigi Hat</string>
     <string name="acc_mario_hat">Mario Hat</string>

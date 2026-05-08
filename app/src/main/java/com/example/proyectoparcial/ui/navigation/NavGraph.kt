@@ -80,7 +80,8 @@ fun NavGraph(navController: NavHostController) {
                 onNavigateToGlucosa = { navController.navigate(Screen.Glucosa.route) },
                 onNavigateToEstadisticas = { navController.navigate(Screen.Estadisticas.route) },
                 onNavigateToComidas = { navController.navigate(Screen.Comidas.route) },
-                onNavigateToPersonalizacion = { navController.navigate(Screen.Personalizacion.route) }
+                onNavigateToPersonalizacion = { navController.navigate(Screen.Personalizacion.route) },
+                onLogout = { authViewModel.logout() }
             )
         }
 

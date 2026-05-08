@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -40,7 +41,8 @@ fun MenuInicialView(
     onNavigateToGlucosa: () -> Unit,
     onNavigateToEstadisticas: () -> Unit,
     onNavigateToComidas: () -> Unit,
-    onNavigateToPersonalizacion: () -> Unit
+    onNavigateToPersonalizacion: () -> Unit,
+    onLogout: () -> Unit
 ) {
 
     val genero       by viewModel.generoSeleccionado.collectAsState()
@@ -67,7 +69,20 @@ fun MenuInicialView(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            IconButton(onClick = onLogout) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ExitToApp,
+                    contentDescription = stringResource(R.string.logout),
+                    tint = Color(0xFF5C6BC0)
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             SmallInfoCard(Icons.Default.Favorite, "${petStatus?.health ?: "--"}%", Color(0xFF5C6BC0))

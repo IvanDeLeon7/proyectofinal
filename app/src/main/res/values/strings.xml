@@ -123,6 +123,9 @@
     <string name="accessories">Accesorios</string>
     <string name="choose_accessory">Elige uno para equiparlo</string>
 
+    <!-- General actions -->
+    <string name="logout">Cerrar sesión</string>
+
     <!-- Accessory names -->
     <string name="acc_luigi_hat">Gorra Luigi</string>
     <string name="acc_mario_hat">Gorra Mario</string>
